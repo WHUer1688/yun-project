@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: blog-config
+  namespace: default
+data:
+  DB_NAME: "blogdb"
+  DB_PORT: "3306"
+  application.yml: |
+    spring:
+      application:
+        name: blog-backend
+      datasource:
+        url: jdbc:mysql://mysql-service:3306/blogdb?useSSL=false&serverTimezone=UTC&characterEncoding=utf8
+        username: root
+        password: ${DB_PASSWORD}
+        driver-class-name: com.mysql.cj.jdbc.Driver
+      jpa:
+        hibernate:
+          ddl-auto: update
+        show-sql: false
+        properties:
+          hibernate:
+            dialect: org.hibernate.dialect.MySQLDialect
+    server:
+      port: 8080
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: health,info
+      endpoint:
+        health:
+          show-details: always
+
+
+
